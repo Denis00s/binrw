@@ -50,6 +50,7 @@ fn generate_map(input: &Input, name: Option<&Ident>, map: &TokenStream) -> Token
     } else {
         map.clone()
     };
+    // Trace map decision???
     let writer_var = input.stream_ident_or(WRITER);
     let write_data = quote! {
         #WRITE_METHOD(

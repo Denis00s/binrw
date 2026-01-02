@@ -195,6 +195,19 @@ impl Input {
             Input::UnitOnlyEnum(_) => &[],
         }
     }
+
+    pub(crate) fn trace_map(&self) {
+        todo!()
+    }
+
+    pub(crate) fn import_context(&self) -> &Imports {
+        todo!()
+        // match self {
+        //     Input::Struct(s) | Input::UnitStruct(s) => &s.imports,
+        //     Input::Enum(e) => &e.imports,
+        //     Input::UnitOnlyEnum(e) => &e.imports,
+        // }
+    }
 }
 
 attr_struct! {
@@ -219,6 +232,22 @@ attr_struct! {
         pub(crate) pre_assertions: Vec<Assert>,
         pub(crate) fields: Vec<StructField>,
         pub(crate) for_write: bool,
+
+        //context -- passes down the tree attributes defined by "ctx"
+        //           or collect all (used|needed) contexts up the tree?
+        //           
+        // #[from(RW:ImportWithContext)]
+        // pub(crate) import_with_ctx: Imports,
+
+        #[from(WO:TraceMap)]
+        // save start pos
+        // save end pos
+        // <field_name, (start_pos, end_pos)>
+        // <(start_pos, end_pos), field_name>
+        // .define(byte_index) -> field_name
+
+        // on write bytes (fields gen category)
+        pub(crate) trace_map: Option<()>   //debug feature 
     }
 }
 
@@ -328,6 +357,13 @@ attr_struct! {
         #[from(RO:ReturnAllErrors, RO:ReturnUnexpectedError)]
         pub(crate) error_mode: EnumErrorMode,
         pub(crate) variants: Vec<EnumVariant>,
+
+        //context
+        // #[from(RW:ImportWithContext)]
+        // pub(crate) import_ctx: Imports,
+
+        #[from(WO:TraceMap)]
+        pub(crate) trace_map: Option<()>   //debug feature 
     }
 }
 
@@ -370,6 +406,13 @@ attr_struct! {
         pub(crate) imports: Imports,
         pub(crate) fields: Vec<UnitEnumField>,
         pub(crate) is_magic_enum: bool,
+
+        //context
+        // #[from(RW:ImportWithContext)]
+        // pub(crate) import_ctx: Imports,
+
+        #[from(WO:TraceMap)]
+        pub(crate) trace_map: Option<()>   //debug feature 
     }
 }
 

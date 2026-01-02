@@ -57,6 +57,8 @@ impl<'a> PreludeGenerator<'a> {
         self
     }
 
+    //prefix_ctx?
+
     pub(crate) fn prefix_magic(mut self, magic: &Magic) -> Self {
         if let Some(magic) = magic {
             let writer_var = &self.writer_var;

@@ -394,7 +394,10 @@ fn is_keyword_ident(ident: &syn::Ident) -> bool {
         bw, calc, count, default, ignore, import, import_raw, is_big, is_little,
         little, magic, map, offset, pad_after, pad_before, pad_size_to, parse_with,
         pre_assert, repr, restore_position, return_all_errors,
-        return_unexpected_error, seek_before, temp, try_map, write_with
+        return_unexpected_error, seek_before, temp, try_map, write_with,
+
+        // custom 'keywords'
+        context, trace_map
     );
 
     is_keyword

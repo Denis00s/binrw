@@ -48,4 +48,8 @@ define_keywords! {
     try_calc,
     try_map,
     write_with,
+
+    pass_to_ctx,
+    import_with_ctx,
+    trace_map
 }

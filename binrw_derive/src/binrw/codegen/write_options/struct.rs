@@ -16,6 +16,14 @@ pub(super) fn generate_struct(input: &Input, name: Option<&Ident>, st: &Struct) 
         .finish()
 }
 
+//write_fields          
+//prefix_prelude
+//prefix_borrow_fields
+//prefix_imports
+
+//prelude??
+// add event for writer to push field_name + start pos
+
 pub(super) struct StructGenerator<'input> {
     input: &'input Input,
     st: &'input Struct,

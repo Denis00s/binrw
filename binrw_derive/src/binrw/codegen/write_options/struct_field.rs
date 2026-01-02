@@ -58,6 +58,7 @@ impl<'a> StructFieldGenerator<'a> {
         }
     }
 
+    // args? may we pass here context?
     fn prefix_assertions(mut self) -> Self {
         let assertions = get_assertions(&self.field.assertions);
 
@@ -84,6 +85,7 @@ impl<'a> StructFieldGenerator<'a> {
         self
     }
 
+    //calc?
     fn prefix_write_function(mut self) -> Self {
         if !self.field.is_written() {
             return self;
@@ -186,6 +188,7 @@ impl<'a> StructFieldGenerator<'a> {
         self
     }
 
+    // we have alternative is other condition?
     fn write_field(mut self) -> Self {
         if !self.field.is_written() {
             return self;
@@ -214,6 +217,7 @@ impl<'a> StructFieldGenerator<'a> {
             })
             .unwrap_or_else(|| quote_spanned! { name.span()=> &#name });
 
+            // case Trace Map -> TRACE_WRITE_FUNCTION?
         self.out = quote! {
             #WRITE_FUNCTION(
                 #name,

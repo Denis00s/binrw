@@ -11,9 +11,17 @@ pub(crate) enum Imports {
     Raw(Ident, Box<Type>),
     List(Vec<Ident>, Vec<Type>),
     Named(Vec<IdentTypeMaybeDefault>),
+    // WithContext(Vec<IdentTypeMaybeDefault>),
+    // WithContext {
+    //     explicit: Vec<IdentTypeMaybeDefault>,
+    //     inherited: Vec<Ident>, // Just names (Idents), since types are in the Context
+    // },
 }
 
-fn imports_from_attr(list: Enclosure<IdentPatType, IdentTypeMaybeDefault>) -> Imports {
+fn imports_from_attr(
+    list: Enclosure<IdentPatType, IdentTypeMaybeDefault>, 
+    // is_context: bool // Added flag
+) -> Imports {
     match list {
         Enclosure::Paren { fields, .. } => {
             if fields.is_empty() {
@@ -30,7 +38,12 @@ fn imports_from_attr(list: Enclosure<IdentPatType, IdentTypeMaybeDefault>) -> Im
             if fields.is_empty() {
                 Imports::None
             } else {
-                Imports::Named(fields.into_iter().collect())
+                let fields_vec = fields.into_iter().collect();
+                // if is_context {
+                //     Imports::WithContext(fields_vec)
+                // } else {
+                    Imports::Named(fields_vec)
+                // }
             }
         }
     }
@@ -41,6 +54,13 @@ impl From<attrs::Import> for Imports {
         imports_from_attr(value.list)
     }
 }
+
+// NEW: Conversion for the context-aware attribute
+// impl From<attrs::ImportWithContext> for Imports {
+//     fn from(value: attrs::ImportWithContext) -> Self {
+//         imports_from_attr(value.list) // IS context
+//     }
+// }
 
 impl From<attrs::ImportRaw> for Imports {
     fn from(value: attrs::ImportRaw) -> Self {

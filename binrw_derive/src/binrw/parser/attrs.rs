@@ -44,3 +44,10 @@ pub(super) type Try = MetaVoid<Token![try]>;
 pub(super) type TryCalc = MetaExpr<kw::try_calc>;
 pub(super) type TryMap = MetaExpr<kw::try_map>;
 pub(super) type WriteWith = MetaExpr<kw::write_with>;
+
+// #[context] -> export field
+// field
+pub(super) type PassToContext = MetaVoid<kw::pass_to_ctx>;
+pub(super) type ImportWithContext = MetaEnclosedList<kw::import_with_ctx, IdentPatType, IdentTypeMaybeDefault>;
+//MetaVoid<kw::import_with_ctx>;
+pub(super) type TraceMap = MetaVoid<kw::trace_map>;

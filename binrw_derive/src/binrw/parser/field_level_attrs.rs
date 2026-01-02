@@ -58,6 +58,13 @@ attr_struct! {
         pub(crate) pad_size_to: Option<TokenStream>,
         #[from(RO:Debug)] // TODO is this really RO?
         pub(crate) debug: Option<()>,
+
+        // #[from(RW:PassToContext)]
+        // pub(crate) pass_to_ctx: Option<()>,
+        // #[from(RW:ImportContext)]
+        // pub(crate) import_ctx: Option<()>,
+        // #[from(WO:TraceMap)]
+        // pub(crate) trace_map: Option<()>,
     }
 }
 
@@ -129,6 +136,12 @@ impl StructField {
                 seek_before,
                 pad_size_to,
                 magic
+
+                // pass_to_ctx //field attrubute for pusing single attr into context
+                // import_ctx,
+                // ,
+                // trace map is not a field attrubute
+                // trace_map   //trace map is a debug feature make sure it is should be acounted for.
             )
     }
 
@@ -239,10 +252,17 @@ impl FromField for StructField {
             align_after: <_>::default(),
             seek_before: <_>::default(),
             pad_size_to: <_>::default(),
+
+            // pass_to_ctx: <_>::default(),
+            // import_ctx: <_>::default(),
+
             #[cfg(feature = "verbose-backtrace")]
             keyword_spans: <_>::default(),
             err_context: <_>::default(),
             debug: <_>::default(),
+
+            // trace_map: <_>::default(),
+
         };
 
         let result = if options.write {

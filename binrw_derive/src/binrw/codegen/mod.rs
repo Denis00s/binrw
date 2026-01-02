@@ -132,10 +132,40 @@ fn generate_imports(
                 },
                 Some(defs),
             )
-        }
+        },
+        // Inside generate_imports match block
+        // Imports::WithContext(args) => {
+        //     let name = arg_type_name(type_name, is_write);
+            
+        //     // We determine if we need a lifetime based on either:
+        //     // 1. The user's types have elided lifetimes (&str, etc.)
+        //     // 2. We are using WithContext (which always needs a lifetime for the context ref)
+        //     let has_elided = args.iter().any(|arg| has_elided_lifetime(&arg.ty));
+        //     let lifetime = Some(get_args_lifetime(type_name.span()));
+
+        //     let defs = derive_from_imports(
+        //         type_name,
+        //         is_write,
+        //         &name,
+        //         ty_vis,
+        //         lifetime.clone(),
+        //         args.iter().map(|arg| {
+        //             let mut arg = arg.clone();
+        //             arg.ty = ExpandLifetimes.fold_type(arg.ty);
+        //             arg
+        //         }),
+        //     );
+
+        //     // The return TokenStream: This is how the type is referenced (e.g., MyArgs<'a>)
+        //     (
+        //         quote_spanned! { type_name.span()=> #name<#lifetime> },
+        //         Some(defs),
+        //     )
+        // }
     }
 }
 
+// read_options and write_options
 fn generate_trait_impl<const WRITE: bool>(
     binrw_input: &ParseResult<Input>,
     derive_input: &DeriveInput,
@@ -225,6 +255,25 @@ fn get_assertions(assertions: &[Assert]) -> impl Iterator<Item = TokenStream> + 
     )
 }
 
+
+// import context
+// global vars pointers
+
+// automatic args?
+// ictx
+
+//struct pass args
+
+// context should work fo all below!!!
+// context is passes down the tree!!!
+// so creating a ctx is the key but it should be diffrent for each struct
+
+//should we use a a pointers
+
+//we generato only fo specfied struct or enum, NOT global?
+
+// trace map
+
 fn get_destructured_imports(
     imports: &Imports,
     type_name: Option<&Ident>,
@@ -254,6 +303,43 @@ fn get_destructured_imports(
                 }
             }
         }),
+        // Inside get_destructured_imports match block
+        // Imports::WithContext(args) => type_name.map(|type_name| {
+        //     let args_ty_name = arg_type_name(type_name, is_write);
+        //     let idents = args.iter().map(|x| {
+        //         let ident = &x.ident;
+        //         // We keep them mutable so the user can manipulate them if needed
+        //         // are they realy need to be mutable???
+        //         quote! { mut #ident }
+        //     });
+
+        //     quote! {
+        //         #args_ty_name {
+        //             #(#idents,)*
+        //             __parent_context: __ctx,
+        //             // We use the rest pattern '..' because the struct 
+        //             // contains a hidden __parent_context field we don't 
+        //             // necessarily need to bind here.
+        //             ..
+        //         }
+        //     }
+        // }),
+        // Imports::WithContext { explicit, inherited } => type_name.map(|type_name| {
+        //     let args_ty_name = arg_type_name(type_name, is_write);
+        //     let explicit_idents = explicit.iter().map(|x| &x.ident);
+        //     let inherited_idents = inherited.iter().map(|x| &x.ident);
+
+        //     quote! {
+        //         // Unpack the struct created by generate_imports
+        //         #args_ty_name {
+        //             #(#explicit_idents,)*
+        //             __parent_context: __ctx,
+        //             ..
+        //         }
+        //     }
+        //     // Note: The 'let version = __ctx.version' part usually happens 
+        //     // inside the PreludeGenerator's prefix_imports logic.
+        // }),
     }
 }
 
